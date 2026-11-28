@@ -154,7 +154,7 @@ public class MultimodalEnrollmentActivity extends AppCompatActivity {
         TR760Manager.getInstance().fingerprintPower(false);
         getWindow().getDecorView().postDelayed(() -> {
             TR760Manager.getInstance().fingerprintPower(true);
-            getWindow().getDecorView().postDelayed(this::initFingerprint, 1200);
+            getWindow().getDecorView().postDelayed(this::initFingerprint, 2500);
         }, 150);
 
         mEnrollmentStartTime = System.currentTimeMillis(); // Démarrage chrono session
@@ -227,14 +227,20 @@ public class MultimodalEnrollmentActivity extends AppCompatActivity {
                                     Toast.LENGTH_SHORT).show();
                         } else {
                             stepTitle.setText("Step 2: FAILED to open: " + result + " (Tap to retry)");
-                            stepTitle.setOnClickListener(v -> initFingerprint());
+                            stepTitle.setOnClickListener(v -> {
+                                TR760Manager.getInstance().fingerprintPower(true);
+                                v.postDelayed(this::initFingerprint, 2000);
+                            });
                         }
                     });
                 });
             } else {
                 runOnUiThread(() -> {
                     stepTitle.setText("Step 2: Detached: " + state + " (Tap to retry)");
-                    stepTitle.setOnClickListener(v -> initFingerprint());
+                    stepTitle.setOnClickListener(v -> {
+                        TR760Manager.getInstance().fingerprintPower(true);
+                        v.postDelayed(this::initFingerprint, 2000);
+                    });
                 });
             }
         });
@@ -378,8 +384,8 @@ public class MultimodalEnrollmentActivity extends AppCompatActivity {
         CaptureConfig captureConfig = new CaptureConfig.Builder()
                 .setEnumPrintType(currentType)
                 .setMissingFinger(new java.util.ArrayList<>())
-                .setAreaScore(CaptureConfig.DEFAULT_AREA_SCORE) // Lowered area
-                .setNfiqLevel(2) // Niveau NFIQ fixé à 2 pour garantir >= 75% (NFIQ 2 équivaut à 80%)
+                .setAreaScore(CaptureConfig.DEFAULT_AREA_SCORE) // Rétablissement de la valeur par défaut
+                .setNfiqLevel(mSelectedNfiqLevel) // Utilisation du niveau choisi via le slider
                 .setPreviewCallBack((mxImage, mxError) -> {
                     if (mxImage != null) {
                         byte[] bmpData = new byte[mxImage.width * mxImage.height + 1078];

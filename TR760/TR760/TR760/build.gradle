@@ -117,6 +117,7 @@ dependencies {
 
     //db
     implementation 'org.greenrobot:greendao:3.3.0'
+    implementation 'org.greenrobot:eventbus:3.3.1'
     implementation 'io.github.yuweiguocn:GreenDaoUpgradeHelper:v2.2.1'
     implementation fileTree(dir: '../palm/libs', include: ['*.aar'])
     implementation project(":palm")

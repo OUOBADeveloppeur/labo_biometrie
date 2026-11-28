@@ -1,22 +1,24 @@
-import org.aspectj.bridge.IMessage
-import org.aspectj.bridge.MessageHandler
-import org.aspectj.tools.ajc.Main
-
-apply plugin: 'com.android.library'
-apply plugin: 'com.google.gms.google-services'
+plugins {
+    id 'com.android.library'
+}
 
 android {
     namespace 'com.hf.passport'
     compileSdk 34
 
     defaultConfig {
-        minSdkVersion 24
+        minSdk 24
         targetSdk 34
         versionCode 1
         versionName "1.0"
         ndk {
             abiFilters "arm64-v8a"
         }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
     }
 
     buildTypes {
